@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFS — Dedicated Freight Service | Interstate pallet freight, tracked live</title>
+<link rel="canonical" href="https://dedicatedfreightservice.com.au/">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DFS — Dedicated Freight Service">
+<meta property="og:description" content="Interstate pallet freight on scheduled departures, tracked live from depot to signed POD.">
+<meta property="og:url" content="https://dedicatedfreightservice.com.au/">
+<meta property="og:image" content="https://dedicatedfreightservice.com.au/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"DFS — Dedicated Freight Service","alternateName":"DFS","url":"https://dedicatedfreightservice.com.au/","image":"https://dedicatedfreightservice.com.au/og-image.jpg","description":"Interstate pallet freight on scheduled departures with live tracking, stage-by-stage updates and signed proof of delivery.","areaServed":{"@type":"Country","name":"Australia"},"priceRange":"$$"}</script>
+<script>
+  /* ── Where the DFS app lives. Change this ONE line when app.dedicatedfreightservice.com.au is connected. ── */
+  window.DFS_APP = 'https://dfs-freight.onrender.com';
+</script>
+<meta name="description" content="Interstate pallet freight on scheduled departures. Book a spot on the next truck and watch your consignment move live, stage by stage, to a signed POD.">
+<style>
+:root{
+  --bg:#050505; --panel:rgba(16,16,16,.82); --line:rgba(217,185,106,.18); --line2:rgba(217,185,106,.38); --hair:rgba(255,255,255,.07);
+  --gold:#d9b96a; --gold2:#ecd194; --gold3:#a88b45; --text:#f6f3ea; --muted:#a8a49a; --faint:#77736b;
+  --ok:#4fd69a; --info:#4c9dff; --warn:#f2b84b;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1100px 520px at 80% -10%,rgba(217,185,106,.10),transparent 60%),
+  linear-gradient(rgba(217,185,106,.035) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(217,185,106,.035) 1px,transparent 1px) 0 0/44px 44px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.eyebrow{font:600 11px var(--mono);letter-spacing:2.6px;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:9px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;animation:p 1.8s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(79,214,154,.55)}70%{box-shadow:0 0 0 9px rgba(79,214,154,0)}100%{box-shadow:0 0 0 0 rgba(79,214,154,0)}}
+.btn{display:inline-flex;align-items:center;gap:9px;font:700 14px var(--sans);padding:13px 20px;border-radius:12px;border:1px solid var(--line2);background:rgba(217,185,106,.06);color:var(--text);cursor:pointer;transition:background .15s,transform .1s,box-shadow .2s;white-space:nowrap}
+.btn:hover{background:rgba(217,185,106,.13)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0a0a0a;border-color:var(--gold);box-shadow:0 8px 28px rgba(217,185,106,.25)}
+.btn.gold:hover{filter:brightness(1.05)}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:10px}
+.mock{background:#1a1408;border-bottom:1px solid var(--line);color:var(--gold2);font:600 11px var(--mono);letter-spacing:1.5px;text-align:center;padding:7px 10px;text-transform:uppercase}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:70px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{height:30px;width:auto}
+.logo span{font:600 9.5px/1.3 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:600;color:#d8d3c8}
+.links a:hover{color:var(--gold2)}
+.navcta{display:flex;gap:10px}
+/* hero */
+.hero{position:relative;padding:90px 0 70px;overflow:hidden}
+.hero svg.route{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;letter-spacing:-1.5px;font-weight:800;margin:18px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(180deg,var(--gold2),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:#cfc9bc;max-width:560px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.trust div{font:600 11px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.trust b{display:block;font:700 24px var(--mono);color:var(--text);letter-spacing:-.5px;margin-bottom:2px}
+.next{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.next::after{content:"";position:absolute;top:-1px;left:-1px;width:22px;height:22px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);border-top-left-radius:18px}
+.next .k{font:600 10.5px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.next .route{font-size:26px;font-weight:800;margin:12px 0 2px;letter-spacing:-.4px}
+.next .route i{font-style:normal;color:var(--gold)}
+.next .when{font:600 13px var(--mono);color:#cfc9bc}
+.cap{margin:18px 0 8px;height:10px;border-radius:10px;background:rgba(255,255,255,.06);overflow:hidden}
+.cap span{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));border-radius:10px}
+.capt{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--muted)}
+.capt b{color:var(--gold2)}
+.next .btn{width:100%;justify-content:center;margin-top:18px}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:20px}
+.stages div{font:600 9.5px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--faint);text-align:center;padding-top:10px;border-top:2px solid rgba(255,255,255,.08)}
+.stages div.on{color:var(--gold2);border-top-color:var(--gold)}
+/* sections */
+section{padding:84px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.8px;line-height:1.1;font-weight:800;margin-top:10px}
+.sub{color:var(--muted);font-size:16px;max-width:620px;margin-top:8px}
+/* departures board */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.bhead,.brow{display:grid;grid-template-columns:1.6fr 1fr 1.4fr .8fr auto;gap:16px;align-items:center;padding:16px 22px}
+.bhead{font:600 10.5px var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.brow{border-bottom:1px solid var(--hair);transition:background .15s}
+.brow:last-child{border-bottom:0}
+.brow:hover{background:rgba(217,185,106,.04)}
+.r{font-weight:800;font-size:17px}
+.r i{font-style:normal;color:var(--gold);margin:0 6px}
+.r small{display:block;font:600 11px var(--mono);color:var(--faint);letter-spacing:1px;margin-top:2px}
+.d{font:600 14px var(--mono)}
+.d small{display:block;color:var(--muted);font-size:12px}
+.mini .cap{margin:0 0 6px;height:7px}
+.mini .capt{font-size:11px}
+.pr{font:700 16px var(--mono);color:var(--gold2)}
+.pr small{display:block;color:var(--faint);font-size:11px;font-weight:600}
+.chip{font:700 10px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:20px;border:1px solid rgba(242,184,75,.4);color:var(--warn);margin-left:6px;vertical-align:2px}
+.chip.full{border-color:rgba(255,255,255,.15);color:var(--faint)}
+.empty{padding:28px 22px;color:var(--muted)}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.step .n{font:700 12px var(--mono);color:var(--gold);letter-spacing:2px}
+.step h3{font-size:18px;margin:12px 0 6px}
+.step p{color:var(--muted);font-size:14px}
+.step svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:16px}
+/* tracking showcase */
+.track{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.phone{background:#0b0b0b;border:1px solid var(--line2);border-radius:34px;padding:22px 20px;max-width:360px;margin:0 auto;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 8px #111}
+.phone .top{display:flex;justify-content:space-between;font:600 11px var(--mono);color:var(--muted);letter-spacing:1px}
+.phone h4{font-size:20px;margin:14px 0 2px}
+.phone .ref{font:600 12px var(--mono);color:var(--gold)}
+.road{position:relative;height:90px;margin:26px 0 8px}
+.road .line{position:absolute;left:6%;right:6%;top:58px;height:3px;background:rgba(255,255,255,.08);border-radius:3px}
+.road .fill{position:absolute;left:6%;top:58px;height:3px;width:52%;background:linear-gradient(90deg,var(--gold3),var(--gold2));border-radius:3px}
+.road .truck{position:absolute;top:22px;left:calc(6% + 52% - 26px);width:52px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.road .dots{position:absolute;left:6%;right:6%;top:53px;display:flex;justify-content:space-between}
+.road .dots i{width:13px;height:13px;border-radius:50%;background:#1a1a1a;border:2px solid rgba(255,255,255,.18)}
+.road .dots i.on{background:var(--gold);border-color:var(--gold2);box-shadow:0 0 12px rgba(217,185,106,.6)}
+.labels{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font:600 9px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--faint)}
+.labels .on{color:var(--gold2)}
+.eta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.eta div{background:#121212;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;font:600 10px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.eta b{display:block;font-size:17px;color:var(--text);letter-spacing:-.3px;margin-top:3px}
+.feat{list-style:none;display:grid;gap:14px;margin-top:22px}
+.feat li{display:flex;gap:12px;color:#d8d3c8}
+.feat li::before{content:"";flex-shrink:0;width:20px;height:20px;border-radius:50%;margin-top:2px;background:radial-gradient(circle,var(--gold) 0 4px,transparent 5px),rgba(217,185,106,.12);border:1px solid var(--line2)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
+.card .big{font:700 30px var(--mono);color:var(--gold2);letter-spacing:-.5px;margin-bottom:6px}
+/* quote */
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+form.q{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font:600 10.5px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);border-radius:11px;color:var(--text);font:15px var(--sans);padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,185,106,.15)}
+textarea{min-height:84px;resize:vertical}
+.priv{font-size:12px;color:var(--faint)}
+.err{display:none;background:rgba(255,107,94,.08);border:1px solid rgba(255,107,94,.35);color:#ffb3ab;border-radius:12px;padding:12px 14px;font-size:14px}
+.ok{display:none;background:rgba(79,214,154,.08);border:1px solid rgba(79,214,154,.35);color:#bff0d8;border-radius:12px;padding:14px 16px}
+/* footer cta */
+.final{text-align:center;padding:90px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(700px 300px at 50% 0,rgba(217,185,106,.10),transparent 70%)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px}
+footer h5{font:600 10.5px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+footer a{display:block;margin-bottom:6px}
+footer a:hover{color:var(--gold2)}
+/* modal */
+.bg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.bg.show{display:flex}
+.modal{background:#0e0e0e;border:1px solid var(--line2);border-radius:18px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:26px;position:relative}
+.modal h3{font-size:22px}
+.modal .x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
+.modal .sel{margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(217,185,106,.05)}
+.pallets{display:flex;align-items:center;gap:10px}
+.pallets button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:#141414;color:var(--text);font-size:20px;cursor:pointer}
+.pallets input{width:80px;text-align:center;font:700 18px var(--mono)}
+.est{font:700 15px var(--mono);color:var(--gold2);margin-left:auto}
+@media(max-width:920px){
+  .hero .wrap,.track,.quote{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}
+  .links{display:none}
+  .bhead{display:none}.brow{grid-template-columns:1fr 1fr;row-gap:10px}.brow .btn{grid-column:1/-1;justify-content:center}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.navcta .btn:not(.gold){display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="DFS — Dedicated Freight Service">
+      <svg viewBox="0 0 598 205" aria-hidden="true"><g transform="translate(57 0) skewX(-12)"><path fill="#f6f3ea" fill-rule="evenodd" d="M0 0H130L180 50V150L130 200H0ZM46 46V154H112L134 132V68L112 46Z"/><path fill="#f6f3ea" d="M202 0H352V46H248V200H202Z"/><path fill="#d9b96a" d="M260 77H320L343 100L320 123H260Z"/><path fill="#f6f3ea" d="M410 0H540V46H428L416 58V65L428 77H500L540 117V160L500 200H370V154H482L494 142V135L482 123H410L370 83V40Z"/></g></svg>
+      <span>Dedicated<br>Freight Service</span>
+    </a>
+    <div class="links"><a href="#departures">Departures</a><a href="#how">How it works</a><a href="#tracking">Live tracking</a><a href="#quote">Quote</a></div>
+    <div class="navcta">
+      <a class="btn sm" data-app="/portal/login" href="#">Customer login</a>
+      <a class="btn sm gold" href="#quote">Get a quote</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="route" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path id="hp" d="M -40 560 C 220 520, 260 300, 470 330 S 760 520, 900 300 S 1120 140, 1260 120" fill="none" stroke="#d9b96a" stroke-width="2" stroke-dasharray="6 10" opacity=".6"/>
+    <circle r="6" fill="#ecd194"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#hp"/></animateMotion></circle>
+    <circle r="16" fill="none" stroke="#ecd194" stroke-width="1.5" opacity=".5"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#hp"/></animateMotion></circle>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="pulse"></span>Live tracking on every consignment</span>
+      <h1>Interstate pallet freight.<br><em>Tracked every kilometre.</em></h1>
+      <p class="lead">Book a space on our scheduled departures and watch your freight move from depot to signed POD — with text and email updates at every stage.</p>
+      <div class="cta">
+        <a class="btn gold" href="#departures">See upcoming departures →</a>
+        <a class="btn" href="#quote">Get a quote</a>
+      </div>
+      <div class="trust">
+        <div><b>5</b>Tracked stages</div>
+        <div><b>Live</b>GPS on the road</div>
+        <div><b>Signed</b>Photo POD</div>
+      </div>
+    </div>
+    <div class="next" aria-label="Next departure" id="nextCard">
+      <div class="k"><span>Next departure</span><span class="mono" style="color:var(--ok)" id="nStatus">● Loading…</span></div>
+      <div class="route" id="nRoute">Checking the board…</div>
+      <div class="when" id="nWhen">&nbsp;</div>
+      <div class="cap"><span id="nBar" style="width:0%"></span></div>
+      <div class="capt"><span id="nUsed">&nbsp;</span><b id="nLeft">&nbsp;</b></div>
+      <div class="stages"><div class="on">Depot</div><div>Loading</div><div>Transit</div><div>Depot</div><div>Delivered</div></div>
+      <button class="btn gold" id="nBtn" onclick="location.hash='#quote'">Get a quote</button>
+    </div>
+  </div>
+</header>
+
+<section id="departures">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Departures board</span><h2>Join a truck that's already going your way</h2>
+        <p class="sub">Every interstate run we have planned, updated live from our dispatch system. Pick a departure, tell us how many pallets, and we'll confirm your space.</p></div>
+      <span class="eyebrow" style="color:var(--muted)"><span class="pulse"></span>Updated live</span>
+    </div>
+    <div class="board" id="board">
+      <div class="bhead"><div>Route</div><div>Departs</div><div>Space</div><div>Per pallet</div><div></div></div>
+      <div id="rows"><div class="brow"><div class="r" style="color:var(--muted)">Loading departures…</div></div></div>
+      <div class="bfoot"><span>Don't see your route? We add departures every week.</span><a class="btn sm" href="#quote">Ask for a quote →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>From first request to signed POD</h2>
+    <p class="sub">No account to set up before you know us. Send a request; once we confirm, you get your own tracking portal.</p>
+    <div class="steps" style="margin-top:30px">
+      <div class="step"><div class="n">01</div><h3>Request</h3><p>Choose a departure or ask for a quote. Tell us pallets, pickup and delivery.</p><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></div>
+      <div class="step"><div class="n">02</div><h3>We confirm</h3><p>We check space and price it — usually within 2 business hours — and send you the booking.</p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div>
+      <div class="step"><div class="n">03</div><h3>Your portal</h3><p>Accept the quote and your DFS customer login is created. Book future freight in seconds.</p><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+      <div class="step"><div class="n">04</div><h3>Track to POD</h3><p>Texts and emails at every stage, live GPS in transit, and a signed photo POD on delivery.</p><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section id="tracking">
+  <div class="wrap track">
+    <div>
+      <span class="eyebrow">Live tracking</span>
+      <h2>Watch your consignment move, stage by stage</h2>
+      <p class="sub">Your receiver gets the same link. No phone calls chasing a truck — the driver's app updates you automatically.</p>
+      <ul class="feat">
+        <li>Depot → Loading → Transit → Depot → Delivered, with an update at each stage</li>
+        <li>Live position and ETA while the truck is on the road</li>
+        <li>Photo and signature proof of delivery, emailed as a PDF</li>
+        <li>Every consignment and invoice in one customer portal</li>
+      </ul>
+    </div>
+    <div class="phone" aria-label="Example tracking screen">
+      <div class="top"><span>DFS TRACKING</span><span style="color:var(--ok)">● LIVE</span></div>
+      <h4>Sydney → Brisbane</h4>
+      <div class="ref">DFS-1042 · 4 pallets</div>
+      <div class="road">
+        <div class="line"></div><div class="fill"></div>
+        <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <svg class="truck" viewBox="0 0 64 34" aria-hidden="true"><rect x="2" y="4" width="36" height="20" rx="2" fill="#d9b96a"/><path d="M38 10h12l8 8v6H38z" fill="#ecd194"/><rect x="42" y="12" width="7" height="5" rx="1" fill="#0b0b0b"/><circle cx="13" cy="27" r="5" fill="#111" stroke="#ecd194" stroke-width="2"/><circle cx="48" cy="27" r="5" fill="#111" stroke="#ecd194" stroke-width="2"/></svg>
+      </div>
+      <div class="labels"><span class="on">Depot</span><span class="on">Loading</span><span class="on">Transit</span><span>Depot</span><span>Delivered</span></div>
+      <div class="eta"><div>ETA<b>Wed 2:40 pm</b></div><div>Last fix<b>Coffs Harbour</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow">Why DFS</span>
+    <h2>Built for freight that can't go missing</h2>
+    <div class="why" style="margin-top:28px">
+      <div class="card"><div class="big">1 truck</div><h3>Dedicated, not depot-hopping</h3><p>Your pallets stay on the truck they were loaded on — fewer handovers, less damage, fewer surprises.</p></div>
+      <div class="card"><div class="big">0 guesswork</div><h3>Always know where it is</h3><p>Automatic updates from the driver's app at every stage, plus live GPS on the road.</p></div>
+      <div class="card"><div class="big">$/pallet</div><h3>Simple per-pallet pricing</h3><p>Shared departures priced per pallet, or a dedicated run quoted for your job. GST shown up front.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap quote">
+    <div>
+      <span class="eyebrow">Get a quote</span>
+      <h2>Not on a planned route? We'll quote it.</h2>
+      <p class="sub">One-off loads, urgent dedicated runs, or regular freight — send the details and we'll come back with a price.</p>
+      <ul class="feat">
+        <li>Reply within 2 business hours (Mon–Fri)</li>
+        <li>No account needed to ask</li>
+        <li>Accept online — your tracking portal is set up for you</li>
+      </ul>
+    </div>
+    <form class="q" id="quoteForm" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="row"><div><label for="q1">Pickup suburb</label><input id="q1" name="pickup_address" required placeholder="e.g. Wetherill Park NSW"></div><div><label for="q2">Delivery suburb</label><input id="q2" name="delivery_address" required placeholder="e.g. Eagle Farm QLD"></div></div>
+      <div class="row"><div><label for="q3">Ready date</label><input id="q3" name="ready_date" type="date"></div><div><label for="q4">Pallets</label><input id="q4" name="pallets" type="number" min="1" value="2" required></div></div>
+      <div class="row"><div><label for="q5">Approx. weight (kg)</label><input id="q5" name="weight_kg" type="number" min="0" placeholder="Optional"></div><div><label for="q6">Service</label><select id="q6" name="service"><option>Shared departure</option><option>Dedicated run</option><option>Regular freight</option></select></div></div>
+      <div class="row"><div><label for="q7">Your name</label><input id="q7" name="contact" required autocomplete="name"></div><div><label for="q8">Company</label><input id="q8" name="company" placeholder="Optional" autocomplete="organization"></div></div>
+      <div class="row"><div><label for="q9">Email</label><input id="q9" name="email" type="email" required autocomplete="email"></div><div><label for="q10">Mobile</label><input id="q10" name="phone" type="tel" required placeholder="04xx xxx xxx" autocomplete="tel"></div></div>
+      <div><label for="q11">Anything we should know?</label><textarea id="q11" name="description" placeholder="Tail-lift, forklift on site, dangerous goods, time windows…"></textarea></div>
+      <button class="btn gold" style="justify-content:center" type="submit">Send quote request</button>
+      <div class="err" role="alert"></div>
+      <div class="ok" role="status"></div>
+      <p class="priv">We only use your details to quote and manage your freight. See our <a href="/privacy.html" style="text-decoration:underline">privacy policy</a>.</p>
+    </form>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <span class="eyebrow"><span class="pulse"></span>Booking now</span>
+    <h2 style="margin:12px auto 10px;max-width:720px">Ready to see where your freight is, every minute?</h2>
+    <p class="sub" style="margin:0 auto 26px">Grab a space on the next departure or send us your job.</p>
+    <div class="cta" style="justify-content:center"><a class="btn gold" href="#departures">See departures</a><a class="btn" href="#quote">Get a quote</a></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><svg viewBox="0 0 598 205" style="height:26px"><g transform="translate(57 0) skewX(-12)"><path fill="#f6f3ea" fill-rule="evenodd" d="M0 0H130L180 50V150L130 200H0ZM46 46V154H112L134 132V68L112 46Z"/><path fill="#f6f3ea" d="M202 0H352V46H248V200H202Z"/><path fill="#d9b96a" d="M260 77H320L343 100L320 123H260Z"/><path fill="#f6f3ea" d="M410 0H540V46H428L416 58V65L428 77H500L540 117V160L500 200H370V154H482L494 142V135L482 123H410L370 83V40Z"/></g></svg></a>
+      <p style="margin-top:12px;max-width:280px">Dedicated Freight Service. Interstate pallet freight, tracked live.</p>
+      <p style="margin-top:10px" class="mono">© <span id="yr">2027</span> Dedicated Freight Service</p>
+    </div>
+    <div><h5>Freight</h5><a href="#departures">Departures</a><a href="#quote">Get a quote</a><a href="#tracking">Live tracking</a></div>
+    <div><h5>Customers</h5><a data-app="/portal/login" href="#">Customer login</a><a data-app="/portal/login" href="#">Track a consignment</a><a data-app="/driver" href="#">Driver app</a></div>
+    <div><h5>Contact</h5><a href="#quote">Send us your job</a><a href="#departures">Book a departure</a><a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<div class="bg" id="bg" onclick="if(event.target===this)closeReq()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button class="x" onclick="closeReq()" aria-label="Close">×</button>
+    <span class="eyebrow">Request a spot</span>
+    <h3 id="mt" style="margin-top:8px">—</h3>
+    <div class="sel">
+      <label>Pallets</label>
+      <div class="pallets"><button type="button" onclick="step(-1)">−</button><input id="pal" type="number" min="1" value="1" oninput="est()"><button type="button" onclick="step(1)">+</button><div class="est" id="est">—</div></div>
+      <div class="priv" id="left" style="margin-top:8px"></div>
+    </div>
+    <form id="spotForm" style="display:grid;gap:12px" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="row"><div><label for="s1">Pickup address / suburb</label><input id="s1" name="pickup_address" required></div><div><label for="s2">Delivery address / suburb</label><input id="s2" name="delivery_address" required></div></div>
+      <div class="row"><div><label for="s3">Your name</label><input id="s3" name="contact" required autocomplete="name"></div><div><label for="s4">Company</label><input id="s4" name="company" autocomplete="organization"></div></div>
+      <div class="row"><div><label for="s5">Email</label><input id="s5" name="email" type="email" required autocomplete="email"></div><div><label for="s6">Mobile</label><input id="s6" name="phone" type="tel" required autocomplete="tel"></div></div>
+      <div><label for="s7">What is it?</label><input id="s7" name="description" placeholder="e.g. Boxed stock, machinery parts"></div>
+      <button class="btn gold" style="justify-content:center" type="submit">Send request</button>
+      <div class="err" role="alert"></div>
+      <div class="ok" role="status"></div>
+      <p class="priv">Nothing is charged now. We confirm space and price first.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+const APP = (window.DFS_APP || '').replace(/\/$/, '');
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const place = (city, st) => [city, st].filter(Boolean).join(' ');
+const nice = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-AU', {weekday: 'short', day: 'numeric', month: 'short'}) : '';
+document.querySelectorAll('[data-app]').forEach(a => a.href = APP + a.dataset.app);
+$('#yr').textContent = new Date().getFullYear();
+let DEPS = [], cur = null;
+
+async function loadDepartures(){
+  try {
+    const r = await fetch(APP + '/api/public/journeys', {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    DEPS = (await r.json()).journeys || [];
+  } catch (e) { DEPS = null; }
+  renderBoard(); renderNext();
+}
+function spaces(j){
+  const cap = +j.capacity_pallets || 0, free = j.load && j.load.pallets_free != null ? +j.load.pallets_free : null;
+  return {cap, free, used: cap && free != null ? cap - free : 0, pct: cap ? Math.round((cap - (free ?? cap)) / cap * 100) : (j.load ? j.load.percent_full || 0 : 0)};
+}
+function renderBoard(){
+  const rows = $('#rows');
+  if (DEPS === null) { rows.innerHTML = '<div class="empty">Live departures are unavailable right now — <a href="#quote" style="color:var(--gold2)">send us your job</a> and we\'ll come straight back to you.</div>'; return; }
+  if (!DEPS.length) { rows.innerHTML = '<div class="empty">New departures are being scheduled — <a href="#quote" style="color:var(--gold2)">ask for a quote</a> and we\'ll fit you in.</div>'; return; }
+  rows.innerHTML = DEPS.map((j, i) => {
+    const s = spaces(j), full = s.free === 0;
+    const price = +j.price_per_pallet ? `$${(+j.price_per_pallet).toLocaleString()}<small>per pallet + GST</small>` : `<span style="font-size:13px">${esc(j.price_guide || 'Quoted')}</span><small>&nbsp;</small>`;
+    return `<div class="brow"><div class="r">${esc(place(j.from_city, j.from_state))}<i>→</i>${esc(place(j.to_city, j.to_state))}<small>${esc(j.number)} · ${esc(j.status_label || 'Planned').toUpperCase()}</small></div>
+      <div class="d">${esc(nice(j.depart_date))}<small>${j.arrive_date ? 'Arrives ' + esc(nice(j.arrive_date)) : 'Departure date'}</small></div>
+      <div class="mini">${s.cap ? `<div class="cap"><span style="width:${s.pct}%"></span></div><div class="capt"><span>${s.used}/${s.cap} pallets</span><b>${full ? 'Full' : s.free + ' left'}</b>${!full && s.free <= 4 ? '<span class="chip">Filling fast</span>' : ''}</div>` : '<div class="capt"><span>Space available</span></div>'}</div>
+      <div class="pr">${price}</div>
+      ${full ? '<a class="chip full" href="#quote">Full · ask us</a>' : `<button class="btn sm gold" onclick="openReq(${i})">Request a spot</button>`}</div>`;
+  }).join('');
+}
+function renderNext(){
+  const j = (DEPS || []).find(x => spaces(x).free !== 0);
+  if (!j) { $('#nStatus').textContent = '● Quotes open'; $('#nRoute').textContent = 'Interstate freight, quoted fast'; $('#nWhen').textContent = 'TELL US WHERE IT\'S GOING';
+            $('#nUsed').textContent = ''; $('#nLeft').textContent = ''; return; }
+  const s = spaces(j), i = DEPS.indexOf(j);
+  $('#nStatus').textContent = '● Booking';
+  $('#nRoute').innerHTML = `${esc(place(j.from_city, j.from_state))} <i>→</i> ${esc(place(j.to_city, j.to_state))}`;
+  $('#nWhen').textContent = `DEPARTS ${nice(j.depart_date).toUpperCase()}`;
+  $('#nBar').style.width = s.pct + '%';
+  $('#nUsed').textContent = s.cap ? `${s.used} / ${s.cap} pallets booked` : 'Space available';
+  $('#nLeft').textContent = s.free != null ? `${s.free} spaces left` : '';
+  const b = $('#nBtn'); b.textContent = 'Request a spot on this truck'; b.onclick = () => openReq(i);
+}
+function openReq(i){
+  const j = DEPS[i], s = spaces(j); cur = {j, free: s.free, price: +j.price_per_pallet || 0};
+  $('#mt').textContent = `${place(j.from_city, j.from_state)} → ${place(j.to_city, j.to_state)} · ${nice(j.depart_date)}`;
+  const p = $('#pal'); p.value = 1; if (s.free != null) p.max = s.free;
+  $('#left').textContent = s.free != null ? `${s.free} pallet space${s.free === 1 ? '' : 's'} left on this departure` : '';
+  const f = $('#spotForm'); f.reset(); f.querySelector('.ok').style.display = f.querySelector('.err').style.display = 'none'; f.querySelector('button[type=submit]').disabled = false;
+  est(); $('#bg').classList.add('show'); setTimeout(() => $('#s1').focus(), 50);
+}
+function closeReq(){ $('#bg').classList.remove('show'); }
+function step(n){ const i = $('#pal'); const max = cur.free != null ? cur.free : 99; i.value = Math.max(1, Math.min(max, (+i.value || 1) + n)); est(); }
+function est(){ const n = Math.max(1, +$('#pal').value || 1); $('#est').textContent = cur.price ? `≈ $${(n * cur.price).toLocaleString()} + GST` : ''; }
+
+async function post(form, url, extra){
+  const err = form.querySelector('.err'), ok = form.querySelector('.ok'), btn = form.querySelector('button[type=submit]');
+  err.style.display = ok.style.display = 'none';
+  const bad = [...form.querySelectorAll('[required]')].find(x => !x.value.trim());
+  if (bad) { err.textContent = 'Please fill in ' + (bad.labels[0] ? bad.labels[0].textContent.toLowerCase() : 'all required fields') + '.'; err.style.display = 'block'; bad.focus(); return; }
+  const body = new URLSearchParams(new FormData(form)); Object.entries(extra || {}).forEach(([k, v]) => body.set(k, v));
+  btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch(url, {method: 'POST', body});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || 'Something went wrong — please try again.');
+    ok.innerHTML = `✓ Thanks — your request is in. Your reference is <b>${esc(d.reference)}</b>. We'll confirm by email shortly.`;
+    ok.style.display = 'block'; btn.textContent = 'Sent ✓';
+    if (form.id === 'spotForm') loadDepartures();
+  } catch (e) { err.textContent = e.message; err.style.display = 'block'; btn.disabled = false; btn.textContent = label; }
+}
+$('#quoteForm').addEventListener('submit', e => { e.preventDefault(); post(e.target, APP + '/api/public/enquiry'); });
+$('#spotForm').addEventListener('submit', e => { e.preventDefault(); post(e.target, `${APP}/api/public/journeys/${encodeURIComponent(cur.j.id)}/request`, {pallets: $('#pal').value}); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReq(); });
+loadDepartures(); setInterval(loadDepartures, 120000);
+</script>
+</body>
+</html>

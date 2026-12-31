@@ -1,0 +1,13 @@
+# DFS — Dedicated Freight Service
+
+> Australian interstate pallet freight carrier. Customers book pallet space on scheduled interstate departures (for example Sydney NSW to Brisbane QLD) or request a quote for one-off and dedicated runs. Every consignment is tracked live through five stages (Depot, Loading, Transit, Depot, Delivered) with email and text updates and a signed photo proof of delivery.
+
+## Key pages
+- [Home and upcoming departures](https://dedicatedfreightservice.com.au/): live departures board with pallet space left and price per pallet; request a spot or a quote.
+- [Privacy policy](https://dedicatedfreightservice.com.au/privacy.html)
+
+## How booking works
+1. Request a spot on a departure, or send a quote request (pickup suburb, delivery suburb, pallets, date).
+2. DFS confirms space and price, usually within 2 business hours.
+3. On acceptance the customer gets a DFS portal login.
+4. The consignment is tracked live to a signed POD.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dedicatedfreightservice.com.au/sitemap.xml
